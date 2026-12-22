@@ -1,4 +1,4 @@
-// ☎ 1-900-CYBER ☎  a late-night psychic hotline. madame byte (a cat) reads your cards.
+// ☎ 1-900-CYBER ☎  a late-night psychic hotline. mystic byte (a cat) reads your cards.
 // the whole thing is a state machine: ad → dialing → hold → room → reading. wrong numbers get their own little screens.
 'use strict';
 
@@ -27,17 +27,17 @@ function holdMusic(on) {
 function paintSound() { $('soundBtn').textContent = soundOn ? '🔊 sound on' : '🔇 sound off'; $('soundBtn').setAttribute('aria-pressed', soundOn); }
 $('soundBtn').onclick = () => { soundOn = !soundOn; store.set('sound', soundOn); paintSound(); if (S.mode === 'hold') holdMusic(true); if (!soundOn) holdMusic(false); tone(1320, .06); };
 
-// ---------- madame byte: a pixel cat in a wizard hat, with a crystal ball ----------
+// ---------- mystic byte: a pixel cat in a wizard hat, with a crystal ball ----------
 const PAL = { K: '#0c0610', k: '#2a1830', p: '#9b30ff', l: '#c482ff', Y: '#ffd23f', G: '#c6ff3d', P: '#ff7ad9', w: '#fff3e8' };
-const MADAME = [
+const MYSTIC = [
   '..........KKK...........', '.........KpppK..........', '........KppYppK.........', '........KpppppK.........', '.......KpppppppK........',
   '.......KppYpppppK.......', '......KpppppppYpK.......', '......KppppppppppK......', '...KKKKKKKKKKKKKKKKKK...', '...KllllllllllllllllK...',
   '....KKKKKKKKKKKKKKKKK...', '....KkkkkkkkkkkkkkkK....', '...KkkkkkkkkkkkkkkkkK...', '...KkkGGGkkkkkkGGGkkK...', '...KkkGKGkkkkkkGKGkkK...',
   '...KkkkkkkkkkkkkkkkkK...', '...KkkkkkkkPPkkkkkkkK...', '..wKkkkkkkKkkKkkkkkkKw..', '...KkkkkkkkKKkkkkkkkK...', '....KkkkkkkkkkkkkkkK....', '.....KKKKKKKKKKKKKKK....',
 ];
-function madame(glow = 0) {
+function mystic(glow = 0) {
   const c = document.createElement('canvas'); c.width = 24; c.height = 31; const g = c.getContext('2d');
-  MADAME.forEach((row, y) => [...row.padEnd(24, '.')].slice(0, 24).forEach((ch, x) => { if (PAL[ch]) { g.fillStyle = PAL[ch]; g.fillRect(x, y, 1, 1); } }));
+  MYSTIC.forEach((row, y) => [...row.padEnd(24, '.')].slice(0, 24).forEach((ch, x) => { if (PAL[ch]) { g.fillStyle = PAL[ch]; g.fillRect(x, y, 1, 1); } }));
   // the crystal ball
   const cx = 11.5, cy = 24.5, r = 5;
   for (let y = 19; y < 31; y++) for (let x = 5; x < 19; x++) {
@@ -81,7 +81,7 @@ const TOPICS = [
 ];
 const COLOURS = [['bubblegum', '#ff7ad9'], ['ultraviolet', '#9b30ff'], ['cyber lime', '#c6ff3d'], ['dial-up blue', '#22c8ff'], ['disco gold', '#ffd23f'], ['hot coral', '#ff6a2b'], ['milk', '#fff3e8'], ['midnight plum', '#5d1064']];
 
-// seeded by the date + topic, so madame byte gives you the same reading all day (she's consistent like that)
+// seeded by the date + topic, so mystic byte gives you the same reading all day (he's consistent like that)
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 function rng(str) { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); let s = h >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
 function reading(topicId) {
@@ -102,8 +102,8 @@ function paintButtons() { $('callBtn').disabled = !(S.mode === 'ad' || S.mode ==
 
 function showAd() {
   clearTimers(); S.mode = 'ad'; S.num = '';
-  scene(`<div class="sparkles"></div><span class="ball"></span><h1>MADAME BYTE</h1><div class="num">☎ 1-900-CYBER</div><p>psychic readings ✦ 24/7 ✦ operators are standing by</p><p>love · money · glow ups · enemies</p><span class="fine">*for entertainment only. madame byte is a cat. calls are free, the vibes are not. no real calls are made.</span>`);
-  $('scene').querySelector('.ball').replaceWith(Object.assign(madame(), { role: 'img', ariaLabel: 'madame byte, a cat psychic in a wizard hat' }));
+  scene(`<div class="sparkles"></div><span class="ball"></span><h1>MYSTIC BYTE</h1><div class="num">☎ 1-900-CYBER</div><p>psychic readings ✦ 24/7 ✦ operators are standing by</p><p>love · money · glow ups · enemies</p><span class="fine">*for entertainment only. mystic byte is a cat. calls are free, the vibes are not. no real calls are made.</span>`);
+  $('scene').querySelector('.ball').replaceWith(Object.assign(mystic(), { role: 'img', ariaLabel: 'mystic byte, a cat psychic in a wizard hat' }));
   lcd('1-900-CYBER', ''); paintButtons();
 }
 function press(k) {
@@ -120,7 +120,7 @@ function call() {
     '2983': ['mrrp. meow. mrrrow.', "(translation: you've reached byte's private line. feed me and i'll tell your future. dial 2-9-2-3-7.)"],
     '0': ['operator here ☎', 'all of our psychics are cats right now. please dial 2-9-2-3-7 (C-Y-B-E-R).'],
     '911': ['this is a pretend psychic line', "if you have a real emergency, hang up and call your local emergency number. you're doing great."],
-    '411': ['information, please', 'the number for madame byte is 2-9-2-3-7. it spells CYBER. it was always CYBER.'],
+    '411': ['information, please', 'the number for mystic byte is 2-9-2-3-7. it spells CYBER. it was always CYBER.'],
   };
   const jokes = [['the number you have dialed', 'is not psychic enough. please check the number and try again.'], ["you've reached your ex", 'please hang up. please. for both of us.'], ['this is the void', 'the void says hi. the void would like you to dial 2-9-2-3-7.'], ['☎ screeeeeeeee', "you've reached a fax machine from 1998. it does not know your future."], ['wrong number, babe', 'but i love the confidence. try C-Y-B-E-R.']];
   const [h, p] = WRONG[n] || jokes[n.split('').reduce((s, d) => s + +d, 0) % jokes.length];
@@ -129,7 +129,7 @@ function call() {
 }
 function hold() {
   S.mode = 'hold'; ring(); let caller = 3 + Math.floor(Math.random() * 3); const start = caller;
-  const MSGS = ['your call is very important to madame byte. she is finishing a nap.', 'please enjoy this hold music. it was composed by a cat.', 'did you know? madame byte has never been wrong. she has been rude, though.', "this call costs $0.00 a minute. we're not that kind of hotline.", 'the crystal ball is warming up. it runs on vibes and dial-up.'];
+  const MSGS = ['your call is very important to mystic byte. he is finishing a nap.', 'please enjoy this hold music. it was composed by a cat.', 'did you know? mystic byte has never been wrong. he has been rude, though.', "this call costs $0.00 a minute. we're not that kind of hotline.", 'the crystal ball is warming up. it runs on vibes and dial-up.'];
   let m = 0;
   const paint = () => {
     scene(`<h2>please hold…</h2><div class="caller">you are caller #${caller}</div><p class="msg">${esc(MSGS[m % MSGS.length])}</p><div class="meter" role="progressbar" aria-label="hold progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round((start - caller) / start * 100)}"><i></i></div>
@@ -144,12 +144,12 @@ function hold() {
 }
 function room() {
   clearTimers(); S.mode = 'room'; tone(784, .1); tone(1175, .16, .1);
-  scene(`<div class="who"><span class="me"></span><div><b>madame byte</b><span>mrrrow. i mean… welcome, darling. what shall the cards reveal?</span></div></div>
+  scene(`<div class="who"><span class="me"></span><div><b>mystic byte</b><span>mrrrow. i mean… welcome, darling. what shall the cards reveal?</span></div></div>
     <div class="topics">${TOPICS.map(t => `<button data-t="${t.id}">${t.name}</button>`).join('')}</div>`);
-  $('scene').querySelector('.me').replaceWith(Object.assign(madame(1), { role: 'img', ariaLabel: 'madame byte' }));
+  $('scene').querySelector('.me').replaceWith(Object.assign(mystic(1), { role: 'img', ariaLabel: 'mystic byte' }));
   $('scene').querySelector('.topics').onclick = e => { const b = e.target.closest('[data-t]'); if (b) read(b.dataset.t); };
   $('scene').querySelector('.topics button').focus();
-  lcd('connected ✦', 'madame byte'); paintButtons();
+  lcd('connected ✦', 'mystic byte'); paintButtons();
 }
 let lastReading = null;
 async function read(topicId) {
@@ -161,7 +161,7 @@ async function read(topicId) {
     <p class="reading" id="reading"></p>
     <div class="lucky" id="lucky" hidden><span>lucky number: ${R.number}</span><span>lucky colour: <i class="sw" id="sw"></i> ${esc(R.col[0])}</span><span>aura: ${esc(R.aura[0][0])} × ${esc(R.aura[1][0])}</span></div>
     <div class="acts" id="acts" hidden><button class="btn" id="saveBtn">💾 save my fortune</button><button class="btn ghost" id="anotherBtn">🔮 ask about something else</button></div>`);
-  $('scene').querySelector('.me').replaceWith(Object.assign(madame(2), { role: 'img', ariaLabel: 'madame byte' }));
+  $('scene').querySelector('.me').replaceWith(Object.assign(mystic(2), { role: 'img', ariaLabel: 'mystic byte' }));
   $('sw').style.background = R.col[1];
   for (let i = 0; i < 3; i++) { await wait(again ? 250 : 700); if (S.mode !== 'reading') return; $('t' + i).classList.add('up'); tone(660 + i * 220, .12, 0, 'triangle'); }
   await wait(400); if (S.mode !== 'reading') return;
@@ -188,8 +188,8 @@ async function saveFortune() {
   g.fillStyle = '#ffffff22'; for (let i = 0; i < 140; i++) { const x = (i * 197) % W, y = (i * 389) % H; g.fillRect(x, y, 3, 3); }
   g.textAlign = 'center'; g.font = '84px "Bagel Fat One"';
   [['#9b30ff', 8], ['#ff2bd6', 4], ['#ffd23f', 0]].forEach(([col, o]) => { g.fillStyle = col; g.fillText('☎ 1-900-CYBER', W / 2 + o, 120 + o); });
-  g.font = '24px Silkscreen'; g.fillStyle = '#c482ff'; g.fillText(`madame byte reads: ${R.topic.name.replace(/^\S+\s/, '')}`, W / 2, 170);
-  g.imageSmoothingEnabled = false; g.drawImage(madame(2), W / 2 - 96, 200, 192, 248);
+  g.font = '24px Silkscreen'; g.fillStyle = '#c482ff'; g.fillText(`mystic byte reads: ${R.topic.name.replace(/^\S+\s/, '')}`, W / 2, 170);
+  g.imageSmoothingEnabled = false; g.drawImage(mystic(2), W / 2 - 96, 200, 192, 248);
   R.cards.forEach((cd, i) => {
     const x = 150 + i * 290, y = 480, w = 200, h = 290;
     g.fillStyle = '#ff2bd6'; g.fillRect(x + 10, y + 10, w, h); g.fillStyle = '#1a0d22'; g.fillRect(x, y, w, h); g.strokeStyle = '#fff3e8'; g.lineWidth = 6; g.strokeRect(x, y, w, h);
@@ -201,7 +201,7 @@ async function saveFortune() {
   lines.slice(0, 8).forEach(l => { g.fillText(l, W / 2, y); y += 42; });
   y += 20; g.font = '22px Silkscreen'; g.fillStyle = '#c6ff3d'; y = Math.min(y, 1200); g.fillText(`lucky number ${R.number} · lucky colour ${R.col[0]}`, W / 2, y); g.fillStyle = '#ff7ad9'; g.fillText(`aura: ${R.aura[0][0]} × ${R.aura[1][0]}`, W / 2, y + 36);
   g.font = '20px Silkscreen'; g.fillStyle = '#fff3e8aa'; g.fillText('cyberthreed.github.io/cyber-hotline · for entertainment only', W / 2, 1310);
-  const a = document.createElement('a'); a.download = 'my-madame-byte-fortune.png'; a.href = c.toDataURL('image/png'); a.click();
+  const a = document.createElement('a'); a.download = 'my-mystic-byte-fortune.png'; a.href = c.toDataURL('image/png'); a.click();
 }
 
 // ---------- the phone keypad ----------

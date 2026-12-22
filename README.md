@@ -4,7 +4,7 @@
 
 ### Operators are standing by.
 
-**My late-night psychic hotline. Madame Byte reads your cards, sasses your future, and the call is free. The vibes are not.**
+**My late-night psychic hotline. Mystic Byte reads your cards, sasses your future, and the call is free. The vibes are not.**
 
 ![HTML](https://img.shields.io/badge/HTML-no_build_step-F4C8EA?style=for-the-badge&labelColor=202842)
 ![JS](https://img.shields.io/badge/vanilla_JS-zero_dependencies-C6B6F3?style=for-the-badge&labelColor=202842)
@@ -25,13 +25,13 @@
 
 ---
 
-## ◇ Meet Madame Byte
+## ◇ Meet Mystic Byte
 
 Haiii ♡ It's 3:33 AM, channel 9 is playing an infomercial, and a cat in a wizard hat is staring at you through a crystal ball.
 
-That's **Madame Byte**, the only psychic on my hotline. Dial in on the pink phone and she'll read your cards on love, money, glow ups, enemies, work or general vibes.
+That's **Mystic Byte**, the only psychic on my hotline. Dial in on the pink phone and he'll read your cards on love, money, glow ups, enemies, work or general vibes.
 
-She's never been wrong. She has been rude, though.
+He's never been wrong. He has been rude, though.
 
 ---
 
@@ -43,11 +43,11 @@ She's never been wrong. She has been rude, though.
 | ☎️ | **Dial** | punch in **2-9-2-3-7** (C-Y-B-E-R) on the keypad, or type it on your keyboard |
 | ⏳ | **Hold** | you're caller #4. Hold messages, a progress meter, and hold music if your sound is on. Impatient? Skip the line |
 | 🔮 | **Pick a topic** | 💘 love · 💸 money · 🦋 glow up · 😈 enemies · 💼 work · 🌀 vibes |
-| 🃏 | **The cards** | three cards flip: past, present and future, then she types out your reading |
+| 🃏 | **The cards** | three cards flip: past, present and future, then he types out your reading |
 | 🍀 | **Lucky stuff** | a lucky number, a lucky colour and your aura |
 | 💾 | **Save it** | download your fortune as an image to post |
 
-> **୨୧ SHE'S CONSISTENT**
+> **୨୧ HE'S CONSISTENT**
 > Your reading is seeded by today's date and your topic, so asking twice in one day gets you the same cards. The stars refresh at midnight.
 
 ---
@@ -64,7 +64,7 @@ Add your own in the `DECK` list in [`hotline.js`](hotline.js).
 
 ## ✧ Wrong numbers
 
-Not every number reaches Madame Byte. Try a few. Some of them have someone waiting on the other end (and one of them is a fax machine).
+Not every number reaches Mystic Byte. Try a few. Some of them have someone waiting on the other end (and one of them is a fax machine).
 
 ---
 
@@ -87,7 +87,7 @@ Then visit `http://localhost:5199`.
 
 - Sound starts **off**. The dial tones, the ring and the hold music only play if you turn it on.
 - Reduced motion turns off the card flips, the TV roll and the typing effect.
-- For entertainment only. Madame Byte is a cat.
+- For entertainment only. Mystic Byte is a cat.
 
 ---
 
