@@ -1,0 +1,112 @@
+/* ☎ 1-900-CYBER ☎ */
+:root { --bk: #0c0610; --bk2: #160a1d; --mg: #ff2bd6; --pk: #ff7ad9; --pu: #9b30ff; --lv: #c482ff; --cy: #22c8ff; --lm: #c6ff3d; --cr: #fff3e8; --gold: #ffd23f; --or: #ff6a2b; }
+* { box-sizing: border-box; }
+html { background: var(--bk); }
+body { margin: 0; min-height: 100vh; color: var(--cr); font: 15px/1.45 'Space Grotesk', sans-serif; overflow-x: hidden;
+  background: radial-gradient(circle at 50% 30%, #9b30ff38, transparent 55%), radial-gradient(circle, #ffffff14 1px, transparent 1.5px) 0 0 / 26px 26px, var(--bk); }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--lm); }
+:focus-visible { outline: 3px dashed var(--lm); outline-offset: 3px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; }
+.logo { font: 22px 'Bagel Fat One', cursive; color: var(--mg); text-decoration: none; text-shadow: 3px 3px 0 var(--pu); }
+.pill { font: 11px 'Silkscreen'; background: var(--bk); border: 2px solid var(--cr); padding: 6px 10px; border-radius: 99px; }
+.pill[aria-pressed="true"] { background: var(--lm); color: var(--bk); border-color: var(--lm); }
+
+.set { display: flex; flex-wrap: wrap; gap: 34px; justify-content: center; align-items: flex-start; padding: 8px 16px 40px; }
+
+/* ---------- the TV ---------- */
+.tv { width: min(620px, 100%); background: linear-gradient(160deg, #3a2148, #1d0f26); border: 4px solid var(--bk); border-radius: 30px; padding: 20px 20px 12px;
+  box-shadow: inset 4px 4px 0 #ffffff22, inset -4px -4px 0 #00000066, 10px 10px 0 var(--pu); }
+.crt { position: relative; aspect-ratio: 4 / 3; border-radius: 26px / 20px; overflow: hidden; background: #08030b; border: 4px solid var(--bk); box-shadow: 0 0 0 6px #2a1830, inset 0 0 60px #000; }
+.scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(#0000 0 2px, #0000004d 2px 4px); box-shadow: inset 0 0 80px #000c; animation: roll 8s linear infinite; }
+@keyframes roll { to { background-position: 0 40px; } }
+.scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; }
+.tv-base { display: flex; align-items: center; gap: 10px; margin-top: 10px; font: 10px 'Silkscreen'; opacity: .75; }
+.tv-base span { flex: 1; } .tv-base i { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff8, #6b5a77); border: 3px solid var(--bk); }
+
+/* the infomercial */
+.m-ad h1 { margin: 0; font: clamp(34px, 7vw, 64px)/.95 'Bagel Fat One', cursive; color: var(--gold); text-shadow: 3px 3px 0 var(--mg), 6px 6px 0 var(--pu); }
+.m-ad .num { font: clamp(22px, 4.6vw, 38px) 'Bagel Fat One', cursive; color: var(--cr); margin: 6px 0; text-shadow: 0 0 12px var(--mg); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+.m-ad p { margin: 4px 0; font: 11px 'Silkscreen'; color: var(--lv); }
+.m-ad .fine { position: absolute; left: 10px; right: 10px; bottom: 10px; font: 8px 'Silkscreen'; opacity: .6; }
+.m-ad canvas { width: 120px; height: 120px; image-rendering: pixelated; margin: 6px 0 2px; animation: float 3s ease-in-out infinite; }
+@keyframes float { 50% { translate: 0 -6px; } }
+.sparkles { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, #fff 0 1px, transparent 2px) 0 0 / 60px 60px, radial-gradient(circle, var(--pk) 0 1px, transparent 2px) 30px 30px / 60px 60px; opacity: .35; animation: twinkle 2s steps(2) infinite; }
+@keyframes twinkle { 50% { opacity: .12; } }
+
+/* hold */
+.m-hold h2 { margin: 0 0 6px; font: 28px 'Bagel Fat One', cursive; font-weight: 400; color: var(--cy); text-shadow: 3px 3px 0 var(--pu); }
+.m-hold .caller { font: 13px 'Silkscreen'; color: var(--gold); }
+.m-hold .msg { font: 600 16px 'Space Grotesk'; min-height: 3em; margin: 10px 0; max-width: 420px; }
+.meter { width: 80%; height: 22px; border: 3px solid var(--cr); border-radius: 4px; padding: 2px; }
+.meter i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--lm) 0 10px, var(--cy) 10px 20px); transition: width .4s steps(8); }
+.eq { display: flex; gap: 3px; align-items: flex-end; height: 26px; margin: 10px 0 4px; } .eq i { width: 8px; background: var(--pk); height: 4px; transition: height .12s steps(3); }
+.m-hold small { font: 9px 'Silkscreen'; opacity: .7; }
+.skip { margin-top: 12px; font: 11px 'Silkscreen'; background: transparent; border: 2px solid var(--cr); border-radius: 99px; padding: 6px 12px; }
+
+/* the reading room */
+.m-room, .m-reading { justify-content: flex-start; padding-top: 14px; gap: 6px; }
+.who { display: flex; align-items: center; gap: 12px; text-align: left; }
+.who canvas { width: 96px; height: 96px; image-rendering: pixelated; }
+.who b { display: block; font: 24px 'Bagel Fat One', cursive; font-weight: 400; color: var(--gold); text-shadow: 2px 2px 0 var(--mg); }
+.who span { font: 13px/1.35 'Space Grotesk'; }
+.topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 460px; margin-top: 10px; }
+.topics button { font: 11px 'Silkscreen'; padding: 10px 4px; border: 2px solid var(--lv); background: #ffffff0d; border-radius: 10px; }
+.topics button:hover, .topics button:focus-visible { background: var(--pu); }
+.cards { display: flex; gap: 10px; justify-content: center; margin: 8px 0 4px; perspective: 600px; }
+.tcard { width: 92px; height: 132px; position: relative; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); }
+.tcard.up { transform: rotateY(180deg); }
+.tcard > div { position: absolute; inset: 0; backface-visibility: hidden; border: 3px solid var(--cr); border-radius: 8px; display: grid; place-items: center; }
+.tcard .back { background: repeating-linear-gradient(45deg, var(--pu) 0 6px, #6a1fc0 6px 12px); box-shadow: inset 0 0 0 4px var(--bk); }
+.tcard .back::after { content: '✦'; font-size: 30px; color: var(--gold); }
+.tcard .face { transform: rotateY(180deg); background: linear-gradient(#2a1240, #120819); align-content: space-between; padding: 8px 4px; box-shadow: inset 0 0 0 3px var(--bk), 0 0 16px var(--pk); }
+.tcard .face em { font-size: 34px; font-style: normal; line-height: 1; }
+.tcard .face small { font: 8px/1.2 'Silkscreen'; color: var(--gold); }
+.tcard .face i { font: 7px 'Silkscreen'; font-style: normal; opacity: .7; }
+.reading { font: 600 15px/1.45 'Space Grotesk'; max-width: 520px; min-height: 4.4em; margin: 4px 0; }
+.reading .cur { animation: blink .7s steps(2) infinite; }
+.lucky { font: 10px 'Silkscreen'; color: var(--lm); display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.lucky .sw { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--cr); vertical-align: -2px; }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.btn { font: 11px 'Silkscreen'; padding: 9px 12px; border: 3px solid var(--bk); background: var(--lm); color: var(--bk); border-radius: 10px; box-shadow: 3px 3px 0 var(--mg); }
+.btn.ghost { background: transparent; color: var(--cr); border-color: var(--cr); box-shadow: none; }
+
+/* wrong numbers */
+.m-wrong h2 { margin: 0 0 8px; font: 26px 'Bagel Fat One', cursive; font-weight: 400; color: var(--pk); }
+.m-wrong p { font: 600 16px 'Space Grotesk'; max-width: 420px; margin: 0 0 6px; }
+.m-wrong small { font: 10px 'Silkscreen'; opacity: .7; }
+.static { position: absolute; inset: 0; opacity: .14; background: repeating-radial-gradient(circle at 17% 32%, #fff 0 1px, #000 1px 3px); animation: roll .3s steps(3) infinite; pointer-events: none; }
+
+/* ---------- the phone ---------- */
+.phone { width: 260px; background: linear-gradient(160deg, #ff9be3, #ff2bd6 55%, #c0129f); border: 4px solid var(--bk); border-radius: 26px; padding: 18px 16px 14px;
+  box-shadow: inset 5px 5px 0 #ffffff66, inset -5px -5px 0 #8f0c72aa, 10px 10px 0 var(--pu); }
+.lcd { background: #dff7c9; color: #1d2a12; border: 4px solid var(--bk); border-radius: 8px; padding: 6px 8px; font-family: 'Silkscreen'; min-height: 62px; display: grid; box-shadow: inset 0 0 0 2px #b9d8a4; }
+.lcd span { font-size: 9px; } .lcd b { font-size: 20px; font-weight: 400; letter-spacing: .08em; overflow: hidden; white-space: nowrap; text-overflow: clip; direction: rtl; text-align: left; }
+.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 12px; }
+.pad button { height: 44px; border: 3px solid var(--bk); border-radius: 12px; background: linear-gradient(#fff7fd, #ffd2f2); box-shadow: inset 0 -4px 0 #e59fd2; color: var(--bk); font: 16px 'Silkscreen'; display: grid; line-height: 1; place-content: center; gap: 2px; padding: 0; }
+.pad button small { font-size: 7px; color: #a2338a; }
+.pad button:active, .pad button.press { translate: 0 2px; box-shadow: inset 0 -1px 0 #e59fd2; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.call, .hang { height: 42px; border: 3px solid var(--bk); border-radius: 12px; font: 12px 'Silkscreen'; color: var(--bk); }
+.call { background: var(--lm); box-shadow: inset 0 -4px 0 #6a9410; } .hang { background: #ff6a6a; box-shadow: inset 0 -4px 0 #a32020; }
+.call:disabled, .hang:disabled { filter: grayscale(.8) brightness(.8); cursor: not-allowed; }
+.tip { font: 9px/1.4 'Silkscreen'; margin: 10px 0 0; color: #fff; text-align: center; } .tip b { color: var(--bk); background: var(--gold); padding: 0 3px; }
+
+.end { text-align: center; padding: 0 16px 34px; font: 10px 'Silkscreen'; opacity: .75; }
+
+@media (max-width: 520px) { .tcard { width: 76px; height: 110px; } .tcard .face em { font-size: 26px; } .who canvas { width: 72px; height: 72px; } .topics { grid-template-columns: repeat(2, 1fr); } .crt { aspect-ratio: 3 / 4; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+
+/* the reading has to fit on the TV */
+.scene { overflow-y: auto; scrollbar-width: none; } .scene::-webkit-scrollbar { display: none; }
+.m-reading { gap: 4px; padding-top: 10px; }
+.m-reading .who canvas { width: 60px; height: 78px; }
+.m-reading .who b { font-size: 20px; }
+.m-reading .tcard { width: 78px; height: 112px; }
+.m-reading .tcard .face em { font-size: 28px; }
+.m-reading .reading { font-size: 14px; line-height: 1.4; min-height: 0; margin: 2px 0; }
+.m-reading .lucky { gap: 4px 12px; }
+.m-reading .acts { margin-top: 4px; }
+.scene > * { flex-shrink: 0; }
+@media (max-width: 520px) { .crt { aspect-ratio: 3 / 4.6; } .m-reading .tcard { width: 70px; height: 100px; } .m-reading .reading { font-size: 13px; } }
